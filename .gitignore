@@ -1,0 +1,18 @@
+# Never publish firmware images, Apple files, drivers, or device backups
+*.fd
+*.efi
+*.img
+*.apfs
+*.dmg
+*.tgz
+*.zip
+*.zst
+*.bin
+*.part*
+*.o
+*.obj
+uefi-drivers/
+cas_backup/
+__pycache__/
+*.pyc
+out_*
