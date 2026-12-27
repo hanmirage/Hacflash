@@ -14,6 +14,13 @@ Hacflash 致力于在非苹果硬件（当前主力探索平台：**Xiaomi Mi 10
 - **硬件性能释放优先**：充分发挥 UFS 3.0 存储、Adreno 650 GPU 与 CPU 多核调度的能力。
 - **安全测试边界**：默认只做 **RAM 内存级测试（`fastboot boot`，不落盘）**，任何涉及分区表/存储分区的写入都必须先备份并由机主明确确认。
 
+
+> ## ✅ 验证状态说明（诚实声明）
+> - **已完成离线验证**：本仓库的 `tools/inject_ufs.py` 已在真实固件 `cas-fd-fixed.fd` 上端到端跑通并通过全部校验（解压大小字段、FV/FFS 校验和、95 个文件完整枚举、`section_stream_valid` 全部通过）。
+> - **已完成源码干净树编译验证**：`loader-patches/patch_loader.py` 已在无本地私有备份文件的纯净 Loader 源码树副本上实测套用并成功编译出 `loader.efi`（源码构建与设备实测存在固件差异时请以你手上的板子实测为准）。
+> - **已完成真机验证（内存测试 `fastboot boot`，不落盘）**：注入 `defer` 依赖的 UFSDxe 经 Loader 内 **16 字节 PlatformInfo 包装器**拉起后正常返回 `EFI_SUCCESS`、识别三星 UFS 并枚举出 6 个 LUN，4 MB 块读取实测约 943 MB/s。
+> - **尚未完成验证**：**iOS 从 UFS 分区直接启动（切根 `root_apfs=ufs_darwin`）全流程尚未验证成功**（我们在向手机写入新的 GPT 分区表做实验时损坏了 GPT 表头签名，手机正在用 9008 工程线恢复中）。请切勿把当前 `loader-patches` 当作“完整的 iOS 闪存安装器”直接使用——本阶段开源的是**已验证的 UFS 驱动适配方法与诊断工具链**。
+
 ---
 
 ## 当前已完成的关键技术突破 (Breakthroughs)
